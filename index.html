@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>誰最會狗叫</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 白痴、醜萌、吵 / IDEA: 小學生用小畫家做的綜藝節目 / PICTURE: 各品種歪臉大小眼的狗
+   COLOUR: 螢光粉 x 螢光綠 棋盤格、彩虹 WordArt / TYPE: 站酷快樂體 + Comic Sans / LAYOUT: 一張歪掉的卡片置中 */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:"ZCOOL KuaiLe","Comic Sans MS","Comic Sans","Chalkboard SE",cursive;color:#000;
+  background:#ff3df5;background-image:repeating-conic-gradient(#ff3df5 0 25%,#b6ff00 0 50%);background-size:90px 90px;overflow-x:clip;min-height:100vh}
+.marquee{background:#000;color:#ff0;font-size:20px;white-space:nowrap;overflow:hidden;border-bottom:5px solid #0ff}
+.marquee span{display:inline-block;padding:6px 0;animation:mq 18s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{text-align:center;padding:14px 10px 0}
+.wordart{margin:6px 0;font-size:clamp(46px,10vw,96px);line-height:1;display:inline-block;
+  background:linear-gradient(90deg,red,orange,yellow,lime,cyan,#33f,magenta,red);-webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:3px #000;transform:rotate(-4deg) skewX(-10deg);filter:drop-shadow(7px 7px 0 #000);animation:huh 3s ease-in-out infinite}
+@keyframes huh{0%,100%{transform:rotate(-4deg) skewX(-10deg)}50%{transform:rotate(3deg) skewX(8deg) scale(1.04)}}
+#hud{display:inline-block;background:#ff0;border:4px solid #000;padding:2px 14px;font-size:20px;transform:rotate(2deg);box-shadow:5px 5px 0 #00f}
+#hud:empty{display:none}
+.maker{display:inline-block;vertical-align:top;margin:6px 0 0 -10px;background:#fff;border:4px solid #000;border-radius:50% 40% 55% 45%;padding:4px 14px;
+  font-size:clamp(16px,3vw,22px);transform:rotate(14deg);box-shadow:4px 4px 0 #ff00c8;animation:mk 2s ease-in-out infinite}
+@keyframes mk{50%{transform:rotate(-6deg) scale(1.1)}}
+.card{background:#fff;border:7px dashed #2b2bff;border-radius:40px 8px 50px 14px;box-shadow:14px 14px 0 #000;padding:clamp(16px,4vw,32px);
+  max-width:780px;margin:22px auto 40px;width:calc(100% - 32px);transform:rotate(-1deg);text-align:center}
+.card h2{font-size:clamp(28px,5vw,42px);margin:8px 0;line-height:1.1}
+.card h3{font-size:24px;margin:14px 0 4px}
+.card p{font-size:18px}
+.small{font-size:15px!important;color:#444}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="marquee"><span>🐶 汪汪汪 誰最會狗叫 汪汪汪 本節目不負責你的尊嚴 汪汪汪 請放下包袱 汪汪汪 貓派請自重 汪汪汪 同分就凹嗚 汪汪汪 🐶 汪汪汪 誰最會狗叫 汪汪汪 本節目不負責你的尊嚴 汪汪汪 請放下包袱 汪汪汪 貓派請自重 汪汪汪 同分就凹嗚 汪汪汪 </span></div>
+<header><h1 class="wordart">誰最會狗叫</h1><div class="maker">葉吉米 made</div><br><div id="hud"></div></header>
+
+<style>
+button{font:inherit;cursor:pointer}
+.big{font-size:clamp(20px,4vw,28px);padding:12px 26px;margin:10px 6px;background:#0ff;border:5px solid #000;border-radius:999px 18px 999px 18px;
+  box-shadow:6px 6px 0 #ff00c8;animation:jig 1.3s ease-in-out infinite;min-height:56px}
+.big:nth-of-type(2n){background:#ff0;box-shadow:6px 6px 0 #00c;animation-delay:.4s}
+.big.pink{background:#ff7ad9}
+.big:disabled{background:#ccc;animation:none;opacity:.6;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:5px solid #f00;outline-offset:3px}
+@keyframes jig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) scale(1.05)}}
+.nums{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.num{min-width:60px;height:60px;padding:0 8px;font-size:28px;border:5px solid #000;background:#b6ff00;border-radius:50% 30% 50% 20%;box-shadow:4px 4px 0 #000}
+.num.on{background:#ff3df5;color:#fff;transform:rotate(12deg) scale(1.15)}
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:16px 0}
+.pl{border:4px solid #000;border-radius:20px 6px 24px 8px;padding:10px;background:#ffffb0;box-shadow:5px 5px 0 #2b2bff}
+.pl:nth-child(2n){background:#d6fff9;transform:rotate(1.5deg)}
+.pick{display:flex;align-items:center;justify-content:center;gap:4px}
+.pick svg{width:110px;height:110px}
+.arr{width:44px;height:44px;border:4px solid #000;border-radius:50%;background:#ff7ad9;font-size:20px}
+.bn{font-size:20px;margin:2px 0 6px}
+.pl input{width:100%;font:inherit;font-size:20px;padding:8px 12px;border:4px solid #000;border-radius:14px 4px 18px 6px;background:#fff;text-align:center}
+.err{color:#d00;font-size:18px}
+</style>
+
+<style>
+/* 狗狗本體與動作 */
+.pup{overflow:visible;display:block}
+.pup g{transform-box:fill-box}
+.pup .hd{transform-origin:50% 85%}
+.pup .lg{transform-origin:50% 0}
+.pup .tl{transform-origin:0 100%}
+.pup .pe,.pup .pd,.pup .pp{display:none}
+.idle .hd{animation:bob 1.6s ease-in-out infinite}.idle .tl{animation:wag .5s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-9deg)}}
+@keyframes wag{50%{transform:rotate(28deg)}}
+.talk .hd{animation:yap .18s steps(2) infinite}.talk .tl{animation:wag .2s infinite}
+@keyframes yap{50%{transform:scale(1.12,.9) rotate(6deg)}}
+.dance{animation:hop .5s ease-in-out infinite}
+.dance .hd{animation:bang .25s ease-in-out infinite alternate}
+.dance .fl,.dance .bl{animation:kick .5s infinite}.dance .fr,.dance .br{animation:kick .5s .25s infinite}
+.dance .tl{animation:wag .14s infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-14px) rotate(9deg)}}
+@keyframes bang{from{transform:rotate(-16deg)}to{transform:rotate(18deg) scale(1.1)}}
+@keyframes kick{50%{transform:rotate(-55deg)}}
+.dance2{animation:twerk 2.4s ease-in-out infinite}
+.dance2 .hd{animation:bang .2s ease-in-out infinite alternate}
+.dance2 .fl{animation:kick .3s infinite}.dance2 .fr{animation:kick .3s .15s infinite}
+.dance2 .bl,.dance2 .br{animation:kick .2s infinite alternate}
+.dance2 .tl{animation:wag .1s infinite}
+@keyframes twerk{0%,100%{transform:none}15%{transform:scaleX(-1) rotate(-14deg)}22%{transform:scaleX(-1) rotate(14deg)}29%{transform:scaleX(-1) rotate(-14deg)}36%{transform:scaleX(-1) rotate(14deg)}
+  43%{transform:scaleX(-1) rotate(-14deg) translateY(-6px)}55%{transform:rotate(0) translateY(-40px) scale(1.15)}65%{transform:rotate(180deg) translateY(10px)}75%{transform:rotate(360deg)}85%{transform:scale(1.2,.8)}}
+.poop .up{transform:translateY(14px)}.poop .lg{transform:scaleY(.6)}
+.poop .hd{animation:strain .12s infinite alternate}.poop .tl{transform:rotate(-40deg)}
+.poop .pp{display:block;animation:plop 2.4s ease-out infinite}
+.poop .fly{animation:fly 1s linear infinite;transform-origin:0 -30px}
+@keyframes strain{from{transform:translateX(-1px) rotate(-2deg)}to{transform:translateX(1px) rotate(2deg)}}
+@keyframes plop{0%{transform:scale(0)}40%,100%{transform:scale(1)}}
+@keyframes fly{to{transform:rotate(360deg)}}
+.pee .br{transform:rotate(-75deg)}
+.pee .hd{animation:bob 2s ease-in-out infinite}.pee .tl{animation:wag 1s infinite}
+.pee .pe{display:block;stroke-dasharray:6 8;animation:flow .3s linear infinite}
+.pee .pd{display:block;transform-box:fill-box;transform-origin:50% 50%;animation:puddle 4s ease-out infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+@keyframes puddle{0%{transform:scale(.2)}100%{transform:scale(1.2)}}
+.bub{position:absolute;top:-6px;left:50%;transform:translate(-50%,-100%) rotate(-4deg);background:#fff;border:3px solid #000;border-radius:14px;
+  padding:3px 10px;font-size:15px;white-space:nowrap;z-index:3;box-shadow:3px 3px 0 #000}
+.bub:empty{display:none}
+</style>
+<main id="app"></main>
+
+<style>
+.qnum{display:inline-block;background:#000;color:#b6ff00;padding:4px 16px;font-size:22px;transform:rotate(-3deg)}
+.hint{font-size:20px;background:#b6ff00;display:inline-block;padding:4px 12px;border:3px solid #000;transform:rotate(2deg);margin:6px}
+.prog{height:34px;border:5px solid #000;border-radius:20px;background:#fff;overflow:hidden;margin:16px 0}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ff3df5 0 14px,#ff0 14px 28px);transition:width .3s}
+.cd{font-size:clamp(90px,22vw,170px);line-height:1;color:#ff00c8;-webkit-text-stroke:4px #000;animation:pop .8s ease-out}
+@keyframes pop{from{transform:scale(2.4) rotate(30deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+.meter{height:40px;border:5px solid #000;background:#222;border-radius:8px;overflow:hidden;margin:12px auto;max-width:460px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,lime,yellow,red)}
+.hero{width:min(260px,70%);margin:0 auto}
+.stats{display:grid;gap:10px;margin:16px auto;max-width:560px;text-align:left}
+.st{display:grid;grid-template-columns:7.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:19px}
+.st b{text-align:right}
+.bar{height:28px;border:4px solid #000;border-radius:14px 4px 14px 4px;background:#fff;overflow:hidden}
+.bar i{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.3,1.6,.5,1);background:repeating-linear-gradient(45deg,#ff3df5 0 10px,#ffe600 10px 20px)}
+.bar.shame i{background:repeating-linear-gradient(-45deg,#ff2a2a 0 10px,#ffb3b3 10px 20px)}
+.total{font-size:clamp(54px,12vw,96px);line-height:1;margin:6px 0;color:#2b2bff;-webkit-text-stroke:3px #000;transform:rotate(-5deg);display:inline-block}
+.total small{font-size:.4em;-webkit-text-stroke:1px #000}
+.gags{list-style:none;padding:0;margin:12px auto;max-width:560px;display:grid;gap:8px}
+.gags li{font-size:20px;padding:8px 14px;border:4px solid #000;background:#ffffb0;border-radius:6px 20px 6px 20px;display:flex;justify-content:space-between;gap:10px;text-align:left}
+.gags li:nth-child(2n){transform:rotate(1.5deg);background:#d6fff9}
+.gags .p{white-space:nowrap;font-weight:bold}.gags .pos{color:#0a0}.gags .neg{color:#e00}
+.hz{font-size:15px;color:#555}
+.wave{border:5px solid #000;border-radius:10px;background:#fff;margin:14px 0 6px;transform:rotate(.6deg)}
+.wave canvas{display:block;width:100%;height:190px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:15px}
+.legend i{display:inline-block;width:16px;height:16px;border:2px solid #000;vertical-align:-2px;margin-right:4px}
+</style>
+
+<style>
+.board{display:grid;gap:14px;margin:16px 0;text-align:left}
+.row{display:grid;grid-template-columns:1.6em 120px minmax(0,1fr);gap:10px;align-items:end;animation:slide .6s backwards;padding-top:30px}
+.row:nth-child(2){animation-delay:.15s}.row:nth-child(3){animation-delay:.3s}.row:nth-child(4){animation-delay:.45s}.row:nth-child(5){animation-delay:.6s}
+@keyframes slide{from{transform:translateX(-120%) rotate(-20deg)}}
+.rk{font-size:34px;-webkit-text-stroke:2px #000;color:#ff0;align-self:center}
+.spr{position:relative}
+.row .nm{font-size:20px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.row .bar{height:34px;margin-bottom:12px}
+.up1{color:#0a0}.down1{color:#e00}
+.mvp{font-size:20px;background:#ff0;border:4px solid #000;padding:8px 12px;margin:8px auto;display:inline-block;transform:rotate(-2deg)}
+.ans a{color:#00c}
+.howlers{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin:30px 0 10px}
+.howlers>div{width:140px;position:relative}
+.stage{position:relative;height:clamp(380px,62vw,480px);border:6px solid #000;border-radius:18px;overflow:hidden;margin:14px 0;
+  background:radial-gradient(ellipse 34% 70% at 50% 100%,rgba(255,255,170,.95),rgba(255,255,170,0) 70%),
+  repeating-linear-gradient(90deg,#b0002a 0 26px,#d1003a 26px 52px)}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(45deg,#3b2a1a 0 12px,#4a3622 12px 24px)}
+.actor{position:absolute}
+.actor .flip{transform:scaleX(-1)}
+.king{left:50%;bottom:44px;width:min(250px,48%);transform:translateX(-50%);z-index:2}
+.crown{width:38%;display:block;margin:0 auto -8%;position:relative;z-index:2;animation:hop .5s infinite}
+.podium{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(240px,50%);height:52px;background:#ffd700;border:5px solid #000;
+  font-size:28px;display:flex;align-items:center;justify-content:center;z-index:1}
+.kname{font-size:clamp(40px,9vw,72px)}
+.lyr{font-size:clamp(24px,5vw,38px);min-height:1.4em;background:#000;color:#ff0;padding:6px 12px;border-radius:12px;margin:10px 0;transform:rotate(-1deg)}
+.lyr b{color:#ff3df5}
+.fall{position:fixed;top:-60px;font-size:36px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+.arena{position:relative;height:clamp(340px,58vw,540px);border:6px solid #000;outline:4px solid #ffd800;overflow:hidden;border-radius:6px;
+  background:linear-gradient(#2a0b5e 0%,#b0236b 38%,#ff7a2a 62%,#ffd45a 70%,#3b2416 70.5%,#5a3820 100%)}
+.arena::before{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 40px,transparent 40px 80px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px)}
+.sun{position:absolute;left:50%;top:44%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-linear-gradient(#ffe36b 0 10px,#ff9a3c 10px 14px);opacity:.9}
+.crowd{position:absolute;left:0;right:0;top:56%;height:14%;background:radial-gradient(circle at 10px 18px,#1a0a2a 9px,transparent 10px) 0 0/28px 26px repeat-x;opacity:.85}
+.hud{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:8px;padding:10px 12px;z-index:5;align-items:start}
+.pname{font-size:clamp(15px,2.6vw,22px);text-shadow:2px 2px 0 #000;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.R .pname{text-align:right}
+.hp{position:relative;height:clamp(18px,3vw,28px);background:#600;border:3px solid #fff;outline:3px solid #000;overflow:hidden}
+.hp .lag,.hp .now{position:absolute;top:0;bottom:0;right:0;width:100%}
+.hp .lag{background:#ff2020;transition:width .9s .35s ease-out}
+.hp .now{background:linear-gradient(#fff36b,#ffc400 60%,#e09a00);transition:width .15s}
+.L .hp .lag,.L .hp .now{right:0;left:auto}
+.R .hp .lag,.R .hp .now{left:0;right:auto}
+.hpn{font:10px "Press Start 2P",monospace;margin-top:4px;text-shadow:2px 2px 0 #000}
+.R .hpn{text-align:right}
+.clock{font:clamp(18px,3.4vw,30px) "Press Start 2P",monospace;text-align:center;background:#000;border:3px solid #ffd800;padding:8px 0;color:#ffd800}
+.fighter{position:absolute;bottom:6%;width:30%;z-index:3}
+.fighter.L{left:9%}.fighter.R{right:9%}
+.size{transform-origin:50% 100%;transform:scale(var(--s,1));transition:transform .08s linear}
+.flip{transform:scaleX(-1)}
+.fighter .tag{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font:12px "Press Start 2P",monospace;color:#ffd800;text-shadow:2px 2px 0 #000;
+  animation:arrow .5s steps(2) infinite;white-space:nowrap;display:none}
+.fighter.on .tag{display:block}
+@keyframes arrow{50%{transform:translate(-50%,6px)}}
+.hit{animation:hitk .45s}
+@keyframes hitk{0%,100%{filter:none;translate:0}15%{filter:brightness(4) saturate(0);translate:14px 0}35%{translate:-10px 0}55%{translate:8px 0;filter:brightness(2.5)}75%{translate:-4px 0}}
+.R.hit{animation-name:hitk2}
+@keyframes hitk2{0%,100%{filter:none;translate:0}15%{filter:brightness(4) saturate(0);translate:-14px 0}35%{translate:10px 0}55%{translate:-8px 0;filter:brightness(2.5)}75%{translate:4px 0}}
+.lunge-L{animation:lgL .5s ease-in-out}.lunge-R{animation:lgR .5s ease-in-out}
+@keyframes lgL{40%{translate:18% 0}}@keyframes lgR{40%{translate:-18% 0}}
+.down{rotate:-90deg;translate:0 22%;filter:grayscale(1) brightness(.8);transition:all .5s}
+.R.down{rotate:90deg}
+.ring{position:absolute;border:5px solid rgba(140,230,255,.9);border-radius:50%;pointer-events:none;z-index:2;animation:ring .6s ease-out forwards}
+@keyframes ring{from{transform:translate(-50%,-50%) scale(.2);opacity:1}to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+.hwave{position:absolute;z-index:4;pointer-events:none;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 18%,#8ff 30%,#29c4ff 55%,rgba(41,196,255,0) 72%);color:#003a66;font-size:clamp(14px,2.4vw,22px);font-weight:bold}
+.banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:8;pointer-events:none;text-align:center;padding:0 10px}
+.banner span{font:clamp(30px,8vw,76px)/1.15 "Press Start 2P",monospace;color:#ffd800;-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #c00;animation:bn .5s ease-out}
+.banner span.zh{font-family:"ZCOOL KuaiLe",cursive;font-size:clamp(34px,8vw,72px)}
+.banner span.ko{color:#ff2020;text-shadow:6px 6px 0 #000;font-size:clamp(60px,16vw,150px);animation:ko .6s ease-out}
+@keyframes bn{from{transform:scale(3);opacity:0}}
+@keyframes ko{0%{transform:scale(4) rotate(-20deg);opacity:0}60%{transform:scale(.9) rotate(4deg)}}
+.dmg{position:absolute;z-index:7;font:clamp(18px,3.4vw,32px) "Press Start 2P",monospace;color:#fff;-webkit-text-stroke:2px #c00;text-shadow:3px 3px 0 #000;
+  pointer-events:none;animation:dm 1.1s ease-out forwards;white-space:nowrap}
+.dmg small{display:block;font-family:"ZCOOL KuaiLe",cursive;font-size:.8em;-webkit-text-stroke:0;color:#ffd800}
+@keyframes dm{0%{transform:translate(-50%,0) scale(.4);opacity:0}20%{transform:translate(-50%,-30px) scale(1.3);opacity:1}100%{transform:translate(-50%,-90px) scale(1);opacity:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%{translate:6px -4px}40%{translate:-6px 3px}60%{translate:4px 4px}80%{translate:-3px -2px}}
+.bmsg{font-size:clamp(20px,3.6vw,28px);min-height:1.3em;margin:10px 0}
+.flip{transform:scaleX(-1)}
+.arena{transform:rotate(1deg);color:#fff}
+footer{max-width:780px;margin:0 auto 30px;width:calc(100% - 32px);background:#000;color:#ff0;padding:12px 16px;font-size:13px;border-radius:6px}
+footer a{color:#0ff}
+footer summary{cursor:pointer;font-size:15px}
+</style>
+<footer><p style="margin:0 0 6px;font-size:16px">🐶 本遊戲由 葉吉米 made</p><details><summary>🎧 狗叫聲來源（全部是 Wikimedia Commons 上的真狗錄音，點開看授權）</summary><ul id="credits"></ul></details></footer>
+
+<script>
+{
+/* ================= 資料 ================= */
+const B='https://upload.wikimedia.org/wikipedia/commons/';
+const SOUNDS=[
+{f:'a/a2/Barking_of_a_dog.ogg',n:'標準款汪汪',t:'吠叫',lic:'CC BY-SA 3.0'},
+{f:'5/58/Barking_of_a_dog_2.ogg',n:'連環汪汪拳',t:'連續吠',lic:'CC BY-SA 3.0'},
+{f:'f/f0/Barking_dog_in_Rome.ogg',n:'羅馬街頭的狗',t:'吠叫',lic:'CC BY-SA 3.0'},
+{f:'e/e2/A_dog_making_noises_and_barking.flac',n:'先碎念再暴怒的狗',t:'碎念＋吠',lic:'CC BY-SA 3.0'},
+{f:'e/e0/Seis_perros_ladrando.wav',n:'六隻狗大合唱',t:'群吠',lic:'CC BY-SA 4.0'},
+{f:'1/1e/Perros_peleando.ogg',n:'兩隻狗邊玩邊吵',t:'吠＋低吼',lic:'CC BY-SA 4.0'},
+{f:'1/1c/Perro_ladrando.ogg',n:'室內噴氣狗',t:'吠＋噴氣',lic:'CC BY-SA 4.0'},
+{f:'b/b6/Rottweiler_Barking.oga',n:'羅威那大叔',t:'大型犬吠',lic:'CC BY-SA 4.0'},
+{f:'e/e9/Madsen-audio-01.flac',n:'咬玩具低吼的 Madsen',t:'低吼',lic:'CC BY-SA 4.0'},
+{f:'b/be/Dog_barking.webm',n:'認真看門狗',t:'吠叫',lic:'CC BY-SA 4.0'},
+{f:'5/5d/Dogs%27-Expectation-about-Signalers%27-Body-Size-by-Virtue-of-Their-Growls-pone.0015175.s006.ogg',n:'小型犬裝兇',t:'小狗低吼',lic:'CC BY 2.5'},
+{f:'4/44/Dogs%27-Expectation-about-Signalers%27-Body-Size-by-Virtue-of-Their-Growls-pone.0015175.s007.ogg',n:'大型犬低吼',t:'大狗低吼',lic:'CC BY 2.5'},
+{f:'c/c2/Jem_howls.ogg',n:'Jem 的深夜狼嚎',t:'長嚎',lic:'Public domain'},
+{f:'8/86/Potential-Sources-of-High-Frequency-and-Biphonic-Vocalization-in-the-Dhole-%28Cuon-alpinus%29-pone.0146330.s001.oga',n:'嗚嗚哀鳴＋吱吱叫',t:'哀鳴',lic:'CC BY 4.0'},
+{f:'7/7a/Personality-of-Wild-Male-Crested-Macaques-%28Macaca-nigra%29-pone.0069383.s001.oga',n:'實驗室嚇猴子專用吠',t:'吠叫',lic:'CC BY 2.5'},
+{f:'e/ed/Perro_ladrar.ogg',n:'就一聲汪',t:'單吠',lic:'CC BY-SA 3.0'},
+{f:'f/fd/Ladrido_perro.ogg',n:'西班牙汪',t:'吠叫',lic:'CC0'},
+{f:'6/65/Ladridos.ogg',n:'一群狗在吵架',t:'群吠',lic:'CC BY-SA 4.0'},
+{f:'1/1a/Clarita_y_Chacha_peleando_%28ladridos_de_perros_y_gru%C3%B1idos_de_gato%29.ogg',n:'狗貓大戰（小心有貓混入）',t:'吠＋貓',lic:'CC BY-SA 4.0'},
+{f:'b/b4/Perros_jugando.mp3',n:'狗狗玩瘋了',t:'玩耍吠',lic:'CC BY-SA 4.0'},
+{f:'e/ef/Ladridos_y_perros_jugando.wav',n:'狗狗打鬧大亂鬥',t:'玩耍吠',lic:'CC BY-SA 4.0'}];
+/* 每段錄音裡「互不重疊、有明顯狗叫」的 3 秒片段起點（秒）。短錄音整段算一題。共 78 題 */
+const SEG={'f/f0/Barking_dog_in_Rome.ogg':[1.7,4.95,10.9,14.75],'e/e2/A_dog_making_noises_and_barking.flac':[5.2,8.65],
+'e/e0/Seis_perros_ladrando.wav':[0,2.95,6.8,26.75,40.95,51.55,54.55,58.45],'1/1e/Perros_peleando.ogg':[0,6],
+'b/b6/Rottweiler_Barking.oga':[0,3.35,6.8,9.75,14.6,17.7,21.05,23.95,27.05,30.7,34.05,37],
+'b/be/Dog_barking.webm':[0,4,7.2,10.8,13.7,16.6,19.7,23.4,26.3,29.85,33.25,36.45],'6/65/Ladridos.ogg':[0,3.7,6.6,11.15,15.1,18,21.55],
+'1/1a/Clarita_y_Chacha_peleando_%28ladridos_de_perros_y_gru%C3%B1idos_de_gato%29.ogg':[0.7,43.05,50.35,61.9,65.15],
+'b/b4/Perros_jugando.mp3':[46.3,49.25,53.9,56.8,74.3,77.2,80.9],'e/ef/Ladridos_y_perros_jugando.wav':[35.6,39.3,42.2,47.3,50.2,53.1,56.4,59.5]};
+/* 題庫：一個片段＝一題 */
+const QUESTIONS=SOUNDS.flatMap(s=>{const st=SEG[s.f];if(!st)return[{s,st:null,k:0,of:1}];return st.map((t,k)=>({s,st:t,k,of:st.length}))});
+const qName=q=>q.s.n+(q.of>1?`（第 ${q.k+1} 段）`:'');
+const qId=q=>q.s.f+'@'+q.st;
+const SINGER='a/a2/Barking_of_a_dog.ogg', HOWL='c/c2/Jem_howls.ogg';
+const BREEDS=[
+ {n:'拉布拉多',fur:'#e9c47e',dk:'#b98a3e',mz:'#f6dfb0',ear:'flop',tail:'straight'},
+ {n:'吉娃娃',fur:'#d9a066',dk:'#9c6a35',mz:'#f3d2a5',ear:'bat',tail:'thin',legs:.85,body:.75,bug:1},
+ {n:'博美',fur:'#f5a23c',dk:'#c26f12',mz:'#ffd59a',ear:'up',fluff:1,tail:'puff',legs:.6,body:.85},
+ {n:'貴賓',fur:'#c98a5b',dk:'#8e5a33',mz:'#e9bf98',ear:'puff',top:1,tail:'puff',puffs:1},
+ {n:'米格魯',fur:'#c47a35',dk:'#5a3615',mz:'#ffffff',ear:'long',face:'blaze',saddle:'#222',tail:'straight',legs:.8},
+ {n:'伯恩山',fur:'#262020',dk:'#000',mz:'#ffffff',ear:'flop',face:'blaze',brows:'#c8752d',chest:'#fff',tail:'straight',body:1.15},
+ {n:'柴犬',fur:'#e08a3a',dk:'#a85a18',mz:'#fff4e0',ear:'up',face:'cheek',tail:'curl',chest:'#fff4e0'},
+ {n:'哈士奇',fur:'#7d8794',dk:'#3d444d',mz:'#ffffff',ear:'up',face:'mask',eyes:['#4fb3ff','#7a4a1d'],tail:'curl',chest:'#fff'},
+ {n:'柯基',fur:'#ef9a3f',dk:'#b8621a',mz:'#ffffff',ear:'big',face:'blaze',legs:.42,tail:'stub',chest:'#fff'},
+ {n:'巴哥',fur:'#e5c79a',dk:'#2a2420',mz:'#2a2420',ear:'fold',face:'pug',bug:1,tail:'curl',body:.8,legs:.8},
+ {n:'臘腸',fur:'#8a4b1f',dk:'#4a250c',mz:'#b06a35',ear:'long',legs:.4,body:1.45,tail:'thin'},
+ {n:'台灣土狗',fur:'#3b3b3b',dk:'#1a1a1a',mz:'#555',ear:'up',tail:'curl',chest:'#c9a46b'}];
+const TAUNT={
+ lead:['就這？','略略略～','你們叫得像貓','跪下叫我第一名','汪汪我最強 嘿嘿','追不到我吧～','屁股給你們看'],
+ poop:['嗯……（用力中）','別看我啦','我只是腸胃不好','壓力好大 噗噗','先大個便冷靜一下'],
+ king:['全部都是手下敗將！','跪～下～','叫我狗王陛下','你們只配聞我屁股','略略略略略略～','本王准許你們尿尿','再練一百年吧汪'],
+ pee:['我尿在這表示不服','哼（抬腿）','下次一定贏你','這裡是我的地盤','尿給狗王看']};
+const TITLES=['👑 狗王','狗丞相','狗侍衛','狗跟班','路邊的貓'];
+const page=f=>'https://commons.wikimedia.org/wiki/File:'+f.split('/')[2];
+const NAMES=['狗蛋','旺財','小黑','來福','阿呆'];
+
+const $=s=>document.querySelector(s), app=$('#app'), hud=$('#hud');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const median=a=>{if(!a.length)return 0;const b=a.slice().sort((x,y)=>x-y);return b[b.length>>1]};
+let ctx=null, stream=null, singer=null, howlDemo=null;
+const G={n:3,rounds:8,names:NAMES.slice(),breeds:[0,1,2,3,4],players:[],clips:[],r:0,res:[],order:[]};
+$('#credits').innerHTML=SOUNDS.map(s=>`<li><a href="${page(s.f)}" target="_blank" rel="noopener">${esc(decodeURIComponent(s.f.split('/')[2]))}</a> — ${esc(s.lic)}（Wikimedia Commons）</li>`).join('');
+
+/* ================= 醜狗繪製 ================= */
+function head(b){
+  const f=b.fur,d=b.dk,m=b.mz,S='stroke="#000" stroke-width="3" stroke-linejoin="round"';
+  const tri=(p,c)=>`<polygon points="${p}" fill="${c}" ${S}/>`;
+  let back='',front='',out='';
+  switch(b.ear){
+   case'up':back=tri('-36,-18 -32,-64 -6,-38',f)+tri('-30,-26 -28,-52 -14,-36','#ff9fbf')+tri('12,-40 32,-62 38,-16',f)+tri('18,-38 31,-54 33,-24','#ff9fbf');break;
+   case'bat':back=tri('-30,-14 -82,-62 -10,-38',f)+tri('-28,-20 -66,-52 -16,-36','#ffb3c8')+tri('10,-40 84,-48 34,-8',f)+tri('16,-36 70,-44 32,-14','#ffb3c8');break;
+   case'big':back=tri('-36,-16 -42,-78 -4,-38',f)+tri('-30,-24 -36,-62 -12,-38','#ffb3c8')+tri('8,-40 44,-74 38,-14',f)+tri('14,-38 38,-62 32,-20','#ffb3c8');break;
+   case'flop':front=`<ellipse cx="-40" cy="-2" rx="13" ry="27" transform="rotate(20 -40 -2)" fill="${d}" ${S}/><ellipse cx="41" cy="-8" rx="10" ry="20" transform="rotate(-32 41 -8)" fill="${d}" ${S}/>`;break;
+   case'long':front=`<ellipse cx="-41" cy="14" rx="13" ry="35" transform="rotate(10 -41 14)" fill="${d}" ${S}/><ellipse cx="42" cy="10" rx="12" ry="30" transform="rotate(-14 42 10)" fill="${d}" ${S}/>`;break;
+   case'puff':front=[[-44,0,14],[-48,18,13],[-40,32,12],[44,-4,13],[48,14,12]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S}/>`).join('');break;
+   case'fold':front=tri('-38,-26 -20,-42 -24,-18',d)+tri('22,-42 40,-30 26,-20',d);break;
+  }
+  if(b.fluff){const p=[];for(let i=0;i<36;i++){const r=i%2?44:62,a=i/36*Math.PI*2;p.push((Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r+4).toFixed(1))}out+=tri(p.join(' '),f)}
+  out+=back+`<path d="M-40 2 Q-44 -42 0 -42 Q46 -46 42 4 Q40 44 0 44 Q-38 46 -40 2Z" fill="${f}" stroke="#000" stroke-width="3.5"/>`;
+  if(b.face==='blaze')out+=`<path d="M-7 -42 Q-2 -12 -18 18 L20 20 Q5 -12 9 -42Z" fill="${m}"/>`;
+  if(b.face==='cheek')out+=`<ellipse cx="-24" cy="22" rx="15" ry="12" fill="${m}"/><ellipse cx="24" cy="20" rx="15" ry="12" fill="${m}"/>`;
+  if(b.face==='mask')out+=`<path d="M-38 4 Q-22 -16 0 -4 Q22 -18 38 2 Q38 40 0 43 Q-38 42 -38 4Z" fill="${m}"/>`;
+  if(b.face==='pug')out+=`<ellipse cx="2" cy="22" rx="25" ry="19" fill="${d}"/><path d="M-16 -30 Q0 -36 16 -30 M-12 -22 Q0 -27 12 -22" stroke="#7a5a3a" stroke-width="3" fill="none"/>`;
+  if(b.top)out+=[[-16,-46,14],[4,-56,17],[22,-44,13]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${S}/>`).join('');
+  out+=front;
+  if(b.face!=='pug')out+=`<ellipse cx="2" cy="22" rx="20" ry="14" fill="${m}" ${S}/>`;
+  if(b.brows)out+=`<circle cx="-18" cy="-24" r="6" fill="${b.brows}"/><circle cx="18" cy="-27" r="5" fill="${b.brows}"/>`;
+  else out+=`<path d="M-31 -25 L-6 -19 M10 -24 Q19 -31 28 -22" stroke="#000" stroke-width="3" fill="none"/>`;
+  const e=b.eyes||['#3a2410','#3a2410'],g=b.bug;
+  out+=`<circle cx="-17" cy="-6" r="${g?16:13}" fill="#fff" ${S}/><circle cx="-13" cy="-2" r="${g?8:6.5}" fill="${e[0]}"/><circle cx="-13" cy="-2" r="${g?4:3.2}"/><circle cx="-10" cy="-5" r="2" fill="#fff"/>
+  <circle cx="19" cy="-11" r="${g?12:6.5}" fill="#fff" ${S}/><circle cx="17" cy="-10" r="${g?5:3}" fill="${e[1]}"/><circle cx="17" cy="-10" r="${g?2.5:1.5}"/>
+  <ellipse cx="3" cy="12" rx="8" ry="5.5" fill="#111"/><path d="M-12 22 Q3 33 18 20" fill="none" stroke="#000" stroke-width="3"/>
+  <rect x="-4" y="24" width="5" height="6" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <path d="M2 27 Q-1 46 8 46 Q15 44 11 26Z" fill="#ff5c8a" stroke="#000" stroke-width="2.5"/>
+  <ellipse cx="-30" cy="14" rx="7" ry="4" fill="#ff7aa8" opacity=".7"/><ellipse cx="32" cy="10" rx="6" ry="3.5" fill="#ff7aa8" opacity=".7"/>`;
+  return out;
+}
+const headSVG=b=>`<svg viewBox="-86 -82 172 172" aria-hidden="true">${head(b)}</svg>`;
+function pup(b,cls='idle'){
+  const L=55*(b.body||1),cx=118,cy=112,ll=38*(b.legs||1),gy=cy+14+ll,xs=[cx-L*.72,cx-L*.42,cx+L*.45,cx+L*.75];
+  const S='stroke="#000" stroke-width="3"';
+  const leg=(x,c)=>`<g class="lg ${c}"><rect x="${x-7}" y="${cy+4}" width="14" height="${ll+10}" rx="7" fill="${b.fur}" ${S}/>${b.puffs?`<circle cx="${x}" cy="${gy+8}" r="10" fill="${b.mz}" ${S}/>`:`<ellipse cx="${x-3}" cy="${gy+12}" rx="10" ry="5" fill="${b.dk}" ${S}/>`}</g>`;
+  const tx=cx+L-6,ty=cy-12,ln=(d,w,c)=>`<path d="${d}" fill="none" stroke="#000" stroke-width="${w+6}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const T={straight:ln(`M${tx} ${ty} q22 -14 30 -40`,10,b.fur),curl:ln(`M${tx} ${ty} q34 -6 26 -34 q-8 -16 -24 -2`,10,b.fur),
+    puff:ln(`M${tx} ${ty} q14 -8 20 -24`,8,b.fur)+`<circle cx="${tx+22}" cy="${ty-30}" r="13" fill="${b.mz}" ${S}/>`,
+    thin:ln(`M${tx} ${ty} q30 -4 40 -30`,5,b.fur),stub:ln(`M${tx} ${ty} q8 -4 10 -10`,12,b.fur)}[b.tail];
+  const body=`<ellipse cx="${cx}" cy="${cy}" rx="${L}" ry="30" fill="${b.fur}" stroke="#000" stroke-width="3.5"/>`+
+    (b.saddle?`<ellipse cx="${cx+L*.15}" cy="${cy-14}" rx="${L*.6}" ry="15" fill="${b.saddle}"/>`:'')+
+    (b.chest?`<ellipse cx="${cx-L*.68}" cy="${cy+8}" rx="16" ry="18" fill="${b.chest}"/>`:'');
+  const fly=(x,y,dl)=>`<g transform="translate(${x} ${y})"><circle class="fly" r="3" cx="0" cy="-30" fill="#000" style="animation-delay:${dl}s"/></g>`;
+  return `<svg class="pup ${cls}" viewBox="-40 0 300 196" aria-hidden="true">
+  <g class="pp"><g transform="translate(${cx+L+18} ${gy+2})"><ellipse cy="10" rx="17" ry="8" fill="#7a4a1d" ${S}/><ellipse cy="0" rx="12" ry="7" fill="#7a4a1d" ${S}/><path d="M-6 -6 Q0 -18 6 -6Z" fill="#7a4a1d" ${S}/><circle cx="-4" cy="2" r="2" fill="#fff"/></g>${fly(cx+L+18,gy,0)}${fly(cx+L+14,gy-4,-.5)}</g>
+  <path class="pe" d="M${xs[3]-2} ${cy+16} q34 0 46 ${gy-cy}" fill="none" stroke="#ffe600" stroke-width="6" stroke-linecap="round"/>
+  <ellipse class="pd" cx="${xs[3]+46}" cy="${gy+14}" rx="28" ry="6" fill="#ffe600" stroke="#c9a800" stroke-width="2"/>
+  ${leg(xs[2],'bl')}${leg(xs[3],'br')}
+  <g class="up"><g class="tl">${T}</g>${body}</g>
+  ${leg(xs[0],'fl')}${leg(xs[1],'fr')}
+  <g class="up"><g transform="translate(${cx-L+2} ${cy-42}) scale(.92)"><g class="hd">${head(b)}</g></g></g></svg>`;
+}
+const bub=k=>`<div class="bub" data-t="${k}">${esc(pick(TAUNT[k]))}</div>`;
+setInterval(()=>document.querySelectorAll('.bub[data-t]').forEach(e=>e.textContent=pick(TAUNT[e.dataset.t])),1800);
+
+/* ================= 聲音分析 ================= */
+function mono(buf){const n=buf.length,c=buf.numberOfChannels,o=new Float32Array(n);for(let ch=0;ch<c;ch++){const d=buf.getChannelData(ch);for(let i=0;i<n;i++)o[i]+=d[i]/c}return o}
+function frames(x,hop){const out=[];for(let o=0;o+hop<=x.length;o+=hop){let s=0;for(let i=0;i<hop;i++)s+=x[o+i]*x[o+i];out.push(Math.sqrt(s/hop))}return out}
+function env20(x,sr){const e=frames(x,Math.max(1,Math.floor(sr*.02))),m=Math.max(1e-9,...e);return e.map(v=>v/m)}
+function trim(x,sr){const hop=Math.max(1,Math.floor(sr*.02)),e=frames(x,hop);if(!e.length)return x;const mx=Math.max(...e),th=mx*.12;
+  let a=e.findIndex(v=>v>=th),b=e.length-1;while(b>0&&e[b]<th)b--;if(a<0)return x;const pad=Math.floor(sr*.12);
+  return x.slice(Math.max(0,a*hop-pad),Math.min(x.length,(b+1)*hop+pad))}
+function pickSeg(x,sr){const dur=x.length/sr;if(dur<=4.5)return x;const hop=Math.floor(sr*.05),e=frames(x,hop).map(v=>v*v),W=60;
+  if(e.length<=W)return x;let s=0;for(let i=0;i<W;i++)s+=e[i];const sums=[s];for(let i=W;i<e.length;i++){s+=e[i]-e[i-W];sums.push(s)}
+  const mx=Math.max(...sums),cand=[];sums.forEach((v,i)=>{if(v>=mx*.5)cand.push(i)});const st=pick(cand)*hop;
+  return x.slice(st,Math.min(x.length,st+W*hop))}
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len,wr=Math.cos(ang),wi=Math.sin(ang),h=len>>1;for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<h;j++){const a=i+j,b=a+h,tr=re[b]*cr-im[b]*ci,ti=re[b]*ci+im[b]*cr;re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti;const nr=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nr}}}}
+const N=1024,H=512,HANN=Float32Array.from({length:N},(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(N-1)));
+function feats(x,sr){
+  if(x.length<N){const p=new Float32Array(N);p.set(x);x=p}
+  const nf=Math.floor((x.length-N)/H)+1,rms=new Float32Array(nf);let mx=0;
+  for(let f=0;f<nf;f++){let s=0;const o=f*H;for(let i=0;i<N;i++)s+=x[o+i]*x[o+i];rms[f]=Math.sqrt(s/N);if(rms[f]>mx)mx=rms[f]}
+  const th=Math.max(mx*.18,.006),act=[],cens=[],pits=[],re=new Float32Array(N),im=new Float32Array(N),y=new Float32Array(N/2),r=new Float32Array(400);
+  const sr2=sr/2,minL=Math.max(2,Math.floor(sr2/1000)),maxL=Math.min(380,Math.floor(sr2/75)),fmax=Math.min(N/2,Math.floor(8000*N/sr));
+  let run=0,longest=0;
+  for(let f=0;f<nf;f++){if(rms[f]<th){run=0;continue}run++;if(run>longest)longest=run;act.push(f);const o=f*H;
+    for(let i=0;i<N;i++){re[i]=x[o+i]*HANN[i];im[i]=0}fft(re,im);let sm=0,sw=0;
+    for(let k=2;k<fmax;k++){const m=Math.hypot(re[k],im[k]);sm+=m;sw+=m*k*sr/N}if(sm>0)cens.push(sw/sm);
+    let r0=0;for(let j=0;j<N/2;j++){y[j]=x[o+2*j];r0+=y[j]*y[j]}if(r0<=0)continue;let best=0;
+    for(let L=minL;L<=maxL;L++){let s=0;const M=N/2-L;for(let j=0;j<M;j++)s+=y[j]*y[j+L];r[L]=s/(r0*M/(N/2));if(r[L]>best)best=r[L]}
+    if(best>.5){for(let L=minL+1;L<maxL;L++){if(r[L]>=.9*best&&r[L]>=r[L-1]&&r[L]>=r[L+1]){pits.push(sr2/L);break}}}}
+  if(act.length<3)return{silent:true,peakDb:20*Math.log10(mx+1e-9)};
+  const a=act[0],b=act[act.length-1];let bursts=0,below=99;
+  for(let f=a;f<=b;f++){if(rms[f]>=th){if(below>=4)bursts++;below=0}else below++}
+  const seg=Array.from(rms.slice(a,b+1)),env=Array.from({length:32},(_,i)=>seg[Math.floor(i*seg.length/32)]/mx);
+  return{silent:false,peakDb:20*Math.log10(mx+1e-9),span:(b-a+1)*H/sr,active:act.length*H/sr,longest:longest*H/sr,bursts,env,
+    pitch:median(pits),pits,voiced:pits.length/act.length,cen:median(cens)}
+}
+function pearson(a,b){const n=a.length,ma=a.reduce((s,v)=>s+v,0)/n,mb=b.reduce((s,v)=>s+v,0)/n;let c=0,va=0,vb=0;
+  for(let i=0;i<n;i++){c+=(a[i]-ma)*(b[i]-mb);va+=(a[i]-ma)**2;vb+=(b[i]-mb)**2}return va&&vb?c/Math.sqrt(va*vb):0}
+/* 音軌對齊比對：綠=對上 黃=有叫但不像 紅=漏叫 紫=多叫 */
+function compareTracks(a,b){
+  let bs=0,bv=-1;for(let s=-20;s<=20;s++){let v=0;for(let i=0;i<a.length;i++){const j=i+s;if(j>=0&&j<b.length)v+=a[i]*b[j]}if(v>bv){bv=v;bs=s}}
+  const T=Math.min(600,Math.max(a.length,b.length-bs)),th=.15,ref=[],me=[],cls=[];let A=0,g=0,yl=0,pu=0;
+  for(let i=0;i<T;i++){const x=a[i]||0,y=b[i+bs]||0;ref.push(x);me.push(y);let c;
+    if(x<th&&y<th)c='q';else if(x>=th&&y>=th){c=Math.abs(x-y)<.3?'g':'y'}else c=x>=th?'r':'p';
+    if(x>=th)A++;if(c==='g')g++;if(c==='y')yl++;if(c==='p')pu++;cls.push(c)}
+  const comp=A?Math.round(clamp(100*(g+.5*yl)/A-40*pu/A)):0;
+  return{ref,me,cls,comp};
+}
+const COL={g:'#19c219',y:'#ffc400',r:'#ff2a2a',p:'#a020f0',q:'#bbb'};
+function drawCmp(cv,c){
+  const dpr=window.devicePixelRatio||1,W=cv.clientWidth,Hh=cv.clientHeight;cv.width=W*dpr;cv.height=Hh*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,Hh);
+  const T=c.ref.length,bw=W/T,y1=50,y2=140,amp=36;
+  g.strokeStyle='#ddd';g.setLineDash([4,4]);g.beginPath();g.moveTo(0,y1);g.lineTo(W,y1);g.moveTo(0,y2);g.lineTo(W,y2);g.stroke();g.setLineDash([]);
+  for(let i=0;i<T;i++){const x=i*bw,w=Math.max(1,bw-.6),a=Math.max(1,c.ref[i]*amp),m=Math.max(1,c.me[i]*amp);
+    g.fillStyle='#2b2bff';g.fillRect(x,y1-a,w,a*2);
+    if(c.cls[i]==='r'){g.fillStyle='rgba(255,42,42,.28)';g.fillRect(x,y2-a,w,a*2)}
+    g.fillStyle=COL[c.cls[i]];g.fillRect(x,y2-m,w,m*2);g.fillRect(x,Hh-10,w,8)}
+  g.font='bold 15px "ZCOOL KuaiLe",sans-serif';g.lineWidth=4;g.strokeStyle='#fff';g.fillStyle='#000';
+  [['原版狗',14],['你',104]].forEach(([t,y])=>{g.strokeText(t,6,y);g.fillText(t,6,y)});
+}
+
+const GAGS=[
+ {c:m=>m.vol<35,t:'包袱太重，叫得像在講悄悄話',p:-5},
+ {c:m=>m.me.pitch>550&&m.me.voiced>.35,t:'聽起來是貓派（喵？）',p:-5},
+ {c:m=>m.vol>88,t:'太大聲，隔壁鄰居已報警',p:3},
+ {c:m=>m.sim>=80,t:'狗狗本狗認證 ✅',p:8},
+ {c:m=>m.sim<30,t:'這是哪個星球的狗？',p:-3},
+ {c:m=>m.durR>1.8,t:'叫太久，以為在唱 KTV',p:-4},
+ {c:m=>m.durR<.5,t:'叫一聲就跑，很沒誠意',p:-4},
+ {c:m=>m.ref.bursts>1&&m.me.bursts===m.ref.bursts,t:'聲數完全正確，鼓手狗',p:5},
+ {c:m=>m.me.voiced>.75,t:'太好聽了，這裡不是好聲音',p:-3},
+ {c:m=>m.me.pitch>0&&m.me.pitch<160&&m.me.voiced>.3,t:'低音砲，大型犬氣場',p:3},
+ {c:m=>m.shame>70,t:'臉紅到評審都看到了',p:-3},
+ {c:m=>m.shame<20,t:'完全放下尊嚴，可敬',p:5},
+ {c:m=>m.comp>=85,t:'完整度爆表，根本錄音機',p:5},
+ {c:m=>m.comp<30,t:'漏叫一大段，狗都替你尷尬',p:-4},
+ {c:m=>m.copy,t:'跟上一位一模一樣，抄襲狗',p:-5}];
+const LUCK=[
+ {c:()=>Math.random()<.12,t:'評審剛好心情不好',p:-2},
+ {c:()=>Math.random()<.12,t:'評審被萌到了',p:4},
+ {c:()=>Math.random()<.08,t:'疑似有偷偷養狗',p:5},
+ {c:()=>Math.random()<.06,t:'叫聲讓評審想到前任',p:-1},
+ {c:()=>Math.random()<.06,t:'背景有人在笑，扣你的不是他的',p:-2}];
+const FILL=['評審：嗯……汪？','評審狗歪頭看著你','評審狗表示：還行啦','評審狗打了一個哈欠'];
+
+function judge(c,x,sr,prev){
+  const me=feats(x,sr),ref=c.f;
+  if(me.silent)return{silent:true,vol:0,pitch:0,sim:0,rhythm:0,comp:0,shame:100,gags:[{t:'你是在對空氣叫嗎？',p:-10}],total:0,me,ref,cmp:compareTracks(c.e,env20(x,sr).map(()=>0))};
+  const cmp=compareTracks(c.e,env20(x,sr)),comp=cmp.comp;
+  const vol=Math.round(clamp((me.peakDb+42)/36*100));
+  const timbre=Math.max(0,1-Math.abs(Math.log2(me.cen/ref.cen))/1.8);
+  let pitch;
+  if(ref.voiced>.25&&me.voiced>.2&&ref.pitch&&me.pitch)pitch=Math.max(0,1-Math.abs(Math.log2(me.pitch/ref.pitch))/1.6)*100;
+  else pitch=(1-Math.min(1,Math.abs(me.voiced-ref.voiced)))*60+timbre*40;
+  pitch=Math.round(pitch);
+  const envC=(pearson(ref.env,me.env)+1)/2,burst=1-Math.abs(ref.bursts-me.bursts)/Math.max(ref.bursts,me.bursts);
+  const durR=me.span/ref.span,dur=Math.max(0,1-Math.abs(Math.log2(durR))/1.5);
+  const sim=Math.round(100*Math.pow(.25*envC+.25*burst+.25*dur+.25*timbre,.75));
+  const rhythm=Math.round(100*(.5*burst+.5*envC));
+  const shame=Math.round(clamp(100-vol*.6-Math.min(1,me.active/ref.active)*25+rand(-8,8),3,99));
+  const copy=!!(prev&&!prev.silent&&Math.abs(prev.sim-sim)<2.5&&Math.abs(prev.vol-vol)<3);
+  const m={vol,pitch,sim,rhythm,comp,shame,durR,copy,me,ref,cmp};
+  let gags=shuffle(GAGS.filter(g=>g.c(m))).slice(0,3).concat(LUCK.filter(g=>g.c(m)).slice(0,1));
+  if(!gags.length)gags=[{t:pick(FILL),p:0}];
+  m.base=Math.round(.35*sim+.15*pitch+.1*vol+.15*rhythm+.25*comp);
+  m.gags=gags;m.total=Math.round(clamp(m.base+gags.reduce((s,g)=>s+g.p,0),0,100));
+  return m;
+}
+function howlJudge(x,sr){
+  const me=feats(x,sr);
+  if(me.silent)return{silent:true,hold:0,range:0,vol:0,shame:100,total:0,gags:[{t:'凹嗚到哪去了？只聽到心跳聲',p:0}]};
+  const vol=Math.round(clamp((me.peakDb+42)/36*100)),hold=Math.round(clamp(me.longest/3.5*100));
+  let range=10;if(me.pits.length>=4){const p=me.pits.slice().sort((a,b)=>a-b),lo=p[Math.floor(p.length*.1)],hi=p[Math.floor(p.length*.9)];range=Math.round(clamp(12*Math.log2(hi/lo)/12*100))}
+  const shame=Math.round(clamp(15+.3*vol+.25*hold+.3*range+rand(-8,8),3,99));
+  const total=Math.round(.3*hold+.25*range+.2*vol+.25*shame),gags=[];
+  if(hold>80)gags.push({t:'肺活量是哈士奇等級'});if(range>70)gags.push({t:'凹到破音，評審狗起立鼓掌'});
+  if(shame>80)gags.push({t:'這是你這輩子最羞恥的 5 秒'});if(vol<30)gags.push({t:'凹嗚得像在打哈欠'});
+  if(!gags.length)gags.push({t:pick(['評審狗：嗚？','有狼的感覺了（一點點）','聽起來像救護車在哭'])});
+  return{hold,range,vol,shame,total,gags};
+}
+
+/* ================= 音訊播放與錄音 ================= */
+let live=[],timers=[];
+function stopAll(){live.forEach(s=>{try{s.stop()}catch(e){}});live=[];timers.forEach(clearTimeout);timers=[]}
+function bufOf(x,sr){const b=ctx.createBuffer(1,x.length,sr);b.copyToChannel(x,0);return b}
+function play(x,sr){return new Promise(res=>{const s=ctx.createBufferSource();s.buffer=bufOf(x,sr);s.connect(ctx.destination);s.onended=res;live.push(s);s.start()})}
+function record(sec,onLvl){return new Promise(res=>{
+  const src=ctx.createMediaStreamSource(stream),pr=ctx.createScriptProcessor(2048,1,1),ch=[],need=Math.floor(sec*ctx.sampleRate);let n=0;
+  pr.onaudioprocess=e=>{const d=e.inputBuffer.getChannelData(0);ch.push(new Float32Array(d));n+=d.length;let s=0;for(let i=0;i<d.length;i++)s+=d[i]*d[i];onLvl(Math.sqrt(s/d.length),n/need);
+    if(n>=need){pr.onaudioprocess=null;src.disconnect();pr.disconnect();const out=new Float32Array(n);let o=0;for(const c of ch){out.set(c,o);o+=c.length}res(out)}};
+  src.connect(pr);pr.connect(ctx.destination)})}
+async function capture(zone,sec,go,lines){
+  for(const [n,t] of lines){zone.innerHTML=`<div class="cd">${n}</div><p>${t}…</p>`;await sleep(850)}
+  zone.innerHTML=`<div class="cd" style="font-size:56px">${go} 🔴</div><div class="meter"><i id="mt"></i></div><div class="prog"><i id="tm"></i></div>`;
+  return record(sec,(l,t)=>{$('#mt').style.width=clamp(Math.sqrt(l)*180)+'%';$('#tm').style.width=clamp(t*100)+'%'});
+}
+function cut(buf,q){const sr=buf.sampleRate,x=mono(buf);if(q.st===null)return trim(x.length/sr>6?pickSeg(x,sr):x,sr);
+  return trim(x.slice(Math.floor(q.st*sr),Math.min(x.length,Math.floor((q.st+3)*sr))),sr)}
+/* 一場題目：打散，並盡量避免同一段錄音連續出現 */
+function makeQuiz(n,exclude=new Set()){
+  const pool=shuffle(QUESTIONS.filter(q=>!exclude.has(qId(q)))).slice(0,n);
+  for(let i=1;i<pool.length;i++)if(pool[i].s.f===pool[i-1].s.f){const j=pool.findIndex((q,k)=>k>i&&q.s.f!==pool[i-1].s.f&&(!pool[k-1]||pool[k-1].s.f!==q.s.f));if(j>0)[pool[i],pool[j]]=[pool[j],pool[i]]}
+  return pool}
+async function fetchBuf(f){const r=await fetch(B+f);if(!r.ok)throw Error(r.status);return ctx.decodeAudioData(await r.arrayBuffer())}
+async function loadExtras(){
+  if(!singer)try{const b=await fetchBuf(SINGER),x=mono(b),sr=b.sampleRate,hop=Math.floor(sr*.01),e=frames(x,hop),mx=Math.max(...e),th=mx*.25;
+    let a=e.findIndex(v=>v>=th),z=a,lo=0;while(z<e.length&&lo<4&&(z-a)*hop<sr*.4){lo=e[z]<th?lo+1:0;z++}
+    const s=x.slice(Math.max(0,a*hop-sr*.01),Math.min(x.length,z*hop+sr*.03)),fd=Math.floor(sr*.02);for(let i=0;i<fd;i++)s[s.length-1-i]*=i/fd;
+    const p=feats(s,sr).pitch;singer={buf:bufOf(s,sr),p:clamp(p||500,200,1200)}}catch(e){console.warn('singer',e)}
+  if(!howlDemo)try{const b=await fetchBuf(HOWL);howlDemo={x:mono(b),sr:b.sampleRate}}catch(e){console.warn('howl',e)}
+}
+/* 頒獎歌：原創旋律，用真狗叫聲變調來唱 */
+const SONG=[[67,.5],[67,.5],[67,1],[72,2],[76,1],[74,1],[72,1],[67,1],[69,.5],[69,.5],[72,1],[77,2],[76,3],[0,1],
+            [67,.5],[67,.5],[67,1],[72,2],[76,1],[74,1],[72,1],[76,1],[79,1],[77,1],[76,1],[74,1],[72,3],[0,1]];
+function sing(name,lyr){
+  stopAll();const q=60/126,t0=ctx.currentTime+.2;let t=t0;
+  const out=ctx.createGain();out.gain.value=.9;out.connect(ctx.destination);
+  const noise=ctx.createBuffer(1,ctx.sampleRate*.12,ctx.sampleRate),nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+  const bark=(at,f)=>{if(singer){const s=ctx.createBufferSource();s.buffer=singer.buf;s.playbackRate.value=clamp(f/singer.p,.3,3);s.connect(out);s.start(at);live.push(s)}
+    else{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*1.3,at);o.frequency.exponentialRampToValueAtTime(f,at+.15);
+      g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+.25);o.connect(g).connect(out);o.start(at);o.stop(at+.3);live.push(o)}};
+  for(const [m,bt] of SONG){if(m){const f=440*2**((m-69)/12);bark(t,f);if(bt>=2)bark(t+q*bt/2,f);
+      const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=f/4;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+q*bt*.9);o.connect(g).connect(out);o.start(t);o.stop(t+q*bt);live.push(o)}
+    t+=q*bt}
+  const total=t-t0;
+  for(let b=0;b<total/q;b++){const at=t0+b*q,s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=noise;g.gain.value=b%2?.35:.12;s.connect(g).connect(out);s.start(at);live.push(s)}
+  if(howlDemo){const s=ctx.createBufferSource();s.buffer=bufOf(howlDemo.x.slice(0,Math.floor(howlDemo.sr*2.5)),howlDemo.sr);s.connect(out);s.start(t+.1);live.push(s)}
+  const L=[`汪汪汪 狗王 <b>${esc(name)}</b>`,'叫得比誰 都還要醜～','汪汪汪 大家 跪下來','本屆狗王 就是你 汪！','嗷～嗚～～～'];
+  L.forEach((s,i)=>timers.push(setTimeout(()=>{if(lyr)lyr.innerHTML=s},(i*8*q+.2)*1000)));
+  timers.push(setTimeout(()=>{if(lyr)lyr.innerHTML='🎤 狗王萬歲 🎤'},(total+3)*1000));
+}
+
+/* ================= 畫面 ================= */
+const setHud=t=>hud.textContent=t||'';
+const bars=rows=>`<div class="stats">${rows.map(([k,v,c])=>`<div class="st"><span>${k}</span><div class="bar ${c||''}"><i data-w="${v}"></i></div><b>${v}</b></div>`).join('')}</div>`;
+const grow=(d=60)=>setTimeout(()=>app.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'),d);
+const gagList=gs=>`<ul class="gags">${gs.map(g=>`<li><span>${esc(g.t)}</span>${g.p===undefined?'':`<span class="p ${g.p>0?'pos':g.p<0?'neg':''}">${g.p>0?'+':''}${g.p?g.p+' 分':'±0'}</span>`}</li>`).join('')}</ul>`;
+const BR=p=>BREEDS[p.breed];
+
+function setup(){
+  stopAll();setHud('');
+  const draw=()=>{
+    app.innerHTML=`<section class="card">
+    <h3>幾隻狗要比賽？</h3><div class="nums">${[2,3,4,5].map(k=>`<button class="num${k===G.n?' on':''}" data-n="${k}">${k}</button>`).join('')}</div>
+    <h3>選你的醜狗頭＋取名字</h3>
+    <div class="pls">${Array.from({length:G.n},(_,i)=>`<div class="pl"><div class="pick"><button class="arr" data-i="${i}" data-d="-1" aria-label="上一個品種">◀</button>${headSVG(BREEDS[G.breeds[i]])}<button class="arr" data-i="${i}" data-d="1" aria-label="下一個品種">▶</button></div>
+      <div class="bn">${esc(BREEDS[G.breeds[i]].n)}</div><input id="nm${i}" maxlength="10" value="${esc(G.names[i])}" aria-label="玩家 ${i+1} 名字"></div>`).join('')}</div>
+    <h3>要比幾題？</h3><div class="nums">${[3,5,8,10,15,20,30,50,QUESTIONS.length].map(k=>`<button class="num${k===G.rounds?' on':''}" data-r="${k}">${k===QUESTIONS.length?'全部 '+k:k}</button>`).join('')}</div>
+    <button class="big" id="go">開始狗叫！汪！</button><p class="err" id="err"></p></section>`;
+    const save=()=>{for(let i=0;i<G.n;i++){const v=$('#nm'+i);if(v)G.names[i]=v.value.trim()||NAMES[i]}};
+    app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{save();G.n=+b.dataset.n;draw()});
+    app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{save();G.rounds=+b.dataset.r;draw()});
+    app.querySelectorAll('.arr').forEach(b=>b.onclick=()=>{save();const i=+b.dataset.i;G.breeds[i]=(G.breeds[i]+(+b.dataset.d)+BREEDS.length)%BREEDS.length;draw()});
+    $('#go').onclick=async()=>{save();
+      G.players=Array.from({length:G.n},(_,i)=>({name:G.names[i],breed:G.breeds[i],score:0,prev:i}));
+      try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+        stream=stream||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+      catch(e){$('#err').textContent='麥克風打不開（'+(e.message||e.name)+'）。請按允許麥克風，並用 Chrome 直接開這個檔案。';return}
+      loadClips()};
+  };
+  draw();
+}
+async function loadClips(){
+  stopAll();setHud('抓狗中…');G.players.forEach((p,i)=>{p.score=0;p.prev=i;p.hw=undefined;p.coin=undefined;p.gi=undefined});
+  app.innerHTML=`<section class="card"><div class="hero">${pup(BREEDS[2],'talk')}</div><h2>正在去 Wikimedia 抓狗…</h2><div class="prog"><i id="pg"></i></div><p id="pt">0 / ${G.rounds} 隻狗到場</p></section>`;
+  const extras=loadExtras();G.skipped=[];
+  const quiz=makeQuiz(G.rounds),byFile=new Map();quiz.forEach((q,i)=>{if(!byFile.has(q.s.f))byFile.set(q.s.f,[]);byFile.get(q.s.f).push(i)});
+  const slots=new Array(quiz.length).fill(null);let got=0;
+  for(const [file,idx] of byFile){
+    try{const buf=await fetchBuf(file),sr=buf.sampleRate;
+      for(const i of idx){const q=quiz[i],x=cut(buf,q),f=feats(x,sr);if(f.silent)continue;slots[i]={s:q.s,q,x,sr,f,e:env20(x,sr)};got++}
+      $('#pg').style.width=got/quiz.length*100+'%';$('#pt').textContent=`${got} / ${quiz.length} 隻狗到場（剛到：${quiz[idx[0]].s.n}）`}
+    catch(e){console.warn('載入失敗',file,e)}}
+  G.clips=slots.filter(Boolean);
+  await extras;
+  if(!G.clips.length){app.innerHTML=`<section class="card"><h2>狗都跑光了 😭</h2><p class="err">連不到 Wikimedia Commons，請確認有網路後重新整理。</p></section>`;return}
+  G.r=0;listen();
+}
+function listen(){
+  const c=G.clips[G.r],judgeDog=BREEDS[(G.r*5+3)%BREEDS.length];G.res=[];let plays=0;
+  setHud(`第 ${G.r+1} / ${G.clips.length} 題`);
+  app.innerHTML=`<section class="card"><div class="qnum">第 ${G.r+1} / ${G.clips.length} 題</div>
+  <h2>這隻狗在叫什麼？</h2><div class="hint">提示：${esc(c.s.t)}・約 ${c.f.span.toFixed(1)} 秒</div>
+  <div class="hero" id="dg">${pup(judgeDog,'idle')}</div>
+  <button class="big" id="pl">▶ 播放狗叫</button><button class="big pink" id="st" disabled>聽懂了，開始模仿 →</button><br>
+  <button class="big" id="sw">🔀 這隻太難，換一題</button>
+  <p class="small" id="left">每題可以聽 3 次</p></section>`;
+  $('#pl').onclick=async()=>{const b=$('#pl');b.disabled=true;$('#dg svg').setAttribute('class','pup talk');await play(c.x,c.sr);plays++;
+    $('#dg svg').setAttribute('class','pup idle');$('#st').disabled=false;$('#left').textContent=`還可以聽 ${3-plays} 次`;
+    if(plays<3){b.disabled=false;b.textContent='🔁 再聽一次'}else b.textContent='聽完了，認命吧'};
+  $('#st').onclick=()=>turn(0);
+  $('#sw').onclick=()=>swapClip();
+}
+/* 換一題：從還沒用過的真狗錄音中再抓一隻，換掉目前這題 */
+async function swapClip(){
+  stopAll();const b=$('#sw');b.disabled=true;['#pl','#st'].forEach(id=>$(id).disabled=true);
+  const used=new Set(G.clips.map(c=>qId(c.q)).concat(G.skipped||[])),cur=G.clips[G.r].s.f;
+  const cand=shuffle(QUESTIONS.filter(q=>!used.has(qId(q)))).sort((a,b)=>(a.s.f===cur)-(b.s.f===cur));
+  for(const q of cand.slice(0,6)){
+    b.textContent='🐕 正在抓新的狗… ('+qName(q)+')';
+    try{const buf=await fetchBuf(q.s.f),sr=buf.sampleRate,x=cut(buf,q),f=feats(x,sr);if(f.silent)continue;
+      (G.skipped=G.skipped||[]).push(qId(G.clips[G.r].q));G.clips[G.r]={s:q.s,q,x,sr,f,e:env20(x,sr)};listen();return}
+    catch(e){console.warn('載入失敗',q.s.f,e)}}
+  b.textContent=cand.length?'網路不給力，再按一次試試':'狗都被抓光了，只能硬叫';b.disabled=!cand.length;$('#pl').disabled=false;
+}
+function turn(i){
+  const p=G.players[i],c=G.clips[G.r],sec=Math.round(clamp(c.f.span+1.5,2.5,6)*10)/10;
+  app.innerHTML=`<section class="card"><div class="hero">${pup(BR(p),'idle')}</div><h2>輪到 <u>${esc(p.name)}</u>（${esc(BR(p).n)}）！</h2>
+  <div id="zone"><p>按下去會倒數 3 秒，然後你有 ${sec} 秒狗叫。<br>臉靠近麥克風，放下尊嚴。</p>
+  <button class="big" id="rec">🎤 我準備好了</button><button class="big" id="again">🔊 再偷聽一次原版</button></div></section>`;
+  $('#again').onclick=async e=>{e.target.disabled=true;await play(c.x,c.sr);e.target.disabled=false};
+  $('#rec').onclick=async()=>{const z=$('#zone');
+    const x=await capture(z,sec,'汪起來！',[[3,'預備汪'],[2,'深呼吸'],[1,'放下尊嚴']]);
+    z.innerHTML=`<h2>評審狗正在聞你的聲音…</h2>`;await sleep(300);
+    const xs=trim(x,ctx.sampleRate),r=judge(c,xs,ctx.sampleRate,G.res[i-1]);
+    G.res[i]=r;p.score+=r.total;result(i,r,x)};
+}
+function result(i,r,x){
+  const p=G.players[i],c=G.clips[G.r],last=i===G.players.length-1;
+  const hz=r.silent?'':`<p class="hz">你：${r.me.pitch?Math.round(r.me.pitch)+' Hz':'噪音系'}　原版狗：${r.ref.pitch&&r.ref.voiced>.25?Math.round(r.ref.pitch)+' Hz':'噪音系'}　（羞恥度越低越好）</p>`;
+  app.innerHTML=`<section class="card"><div class="hero" style="width:min(180px,50%)">${pup(BR(p),r.total>=70?'dance':r.total<35?'poop':'idle')}</div>
+  <h2>${esc(p.name)} 的狗叫成績</h2><div class="total">${r.total}<small> / 100</small></div>
+  <div class="wave"><canvas id="cv" aria-label="原版狗叫與你的叫聲音軌比對"></canvas></div>
+  <div class="legend"><span><i style="background:${COL.g}"></i>對上了</span><span><i style="background:${COL.y}"></i>有叫但不像</span><span><i style="background:${COL.r}"></i>漏叫</span><span><i style="background:${COL.p}"></i>多叫</span><span><i style="background:${COL.q}"></i>一起安靜</span></div>
+  ${bars([['🧩 完整度',r.comp],['🔊 音量',r.vol],['🎵 音頻',r.pitch],['🐕 相似度',r.sim],['🥁 節奏感',r.rhythm],['😳 羞恥度',r.shame,'shame']])}${hz}
+  ${gagList(r.gags)}
+  <button class="big" id="me">🔁 聽我剛剛的醜叫</button><button class="big" id="og">🐶 再聽原版</button><button class="big pink" id="nx">${last?'看排名 →':'下一位：'+esc(G.players[i+1].name)+' →'}</button></section>`;
+  const cv=$('#cv');drawCmp(cv,r.cmp);window.onresize=()=>{if(document.body.contains(cv))drawCmp(cv,r.cmp)};
+  grow();
+  $('#me').onclick=async e=>{e.target.disabled=true;await play(x,ctx.sampleRate);e.target.disabled=false};
+  $('#og').onclick=async e=>{e.target.disabled=true;await play(c.x,c.sr);e.target.disabled=false};
+  $('#nx').onclick=()=>last?board():turn(i+1);
+}
+function board(){
+  const c=G.clips[G.r],ps=G.players.slice().sort((a,b)=>b.score-a.score),mx=Math.max(1,ps[0].score),last=G.r>=G.clips.length-1,n=ps.length;
+  const best=G.res.reduce((b,r,i)=>r.total>G.res[b].total?i:b,0),worst=G.res.reduce((b,r,i)=>r.total<G.res[b].total?i:b,0);
+  setHud(`第 ${G.r+1} / ${G.clips.length} 題結算`);
+  app.innerHTML=`<section class="card"><div class="qnum">第 ${G.r+1} 題結算</div><h2>目前排名</h2>
+  <div class="board">${ps.map((p,k)=>{const d=p.prev-k,role=k===0?'lead':k===n-1?'poop':'';
+    return `<div class="row"><span class="rk">${k+1}</span><div class="spr">${role?bub(role):''}${pup(BR(p),k===0?'dance':k===n-1?'poop':'idle')}</div>
+    <div><div class="nm"><span>${esc(p.name)} ${d>0?`<span class="up1">▲${d}</span>`:d<0?`<span class="down1">▼${-d}</span>`:''}</span><b>${p.score} 分</b></div>
+    <div class="bar"><i data-w="${p.score/mx*100}"></i></div></div></div>`}).join('')}</div>
+  <div class="mvp">🏅 本題最狗：${esc(G.players[best].name)}（${G.res[best].total} 分）</div><br>
+  ${n>1&&best!==worst?`<div class="mvp" style="background:#ffb3b3">🙀 本題最不像狗：${esc(G.players[worst].name)}（${G.res[worst].total} 分）</div>`:''}
+  <p class="ans">剛剛那隻是：<b>${esc(qName(c.q))}</b>（<a href="${page(c.s.f)}" target="_blank" rel="noopener">聽原始錄音</a>）</p>
+  <button class="big pink" id="nx">${last?'公布狗王 👑':'下一題 →'}</button></section>`;
+  ps.forEach((p,k)=>p.prev=k);grow(700);
+  $('#nx').onclick=()=>{if(last)finalPrep();else{G.r++;listen()}};
+}
+/* ---------- 平手：凹嗚對決（快打旋風風格） ---------- */
+/* 分數「真的差不多」就算平手：總分差距在「題數 × 1 分」以內（最少 3 分），例如 8 題差 8 分內 */
+const tieGap=()=>Math.max(3,G.clips.length);
+function finalPrep(){
+  const ps=G.players.slice().sort((a,b)=>b.score-a.score),groups=[],gap=tieGap();
+  ps.forEach(p=>{p.hw=undefined;p.gi=undefined});
+  for(let i=0,gi=0;i<ps.length;gi++){let j=i;while(j<ps.length&&ps[i].score-ps[j].score<=gap)j++;
+    ps.slice(i,j).forEach(p=>p.gi=gi);if(j-i>1)groups.push(ps.slice(i,j));i=j}
+  groups.length?runGroup(groups,0):ceremony();
+}
+let an=null,abuf=null;
+function readLevel(){
+  if(!an){an=ctx.createAnalyser();an.fftSize=1024;abuf=new Float32Array(an.fftSize);ctx.createMediaStreamSource(stream).connect(an)}
+  an.getFloatTimeDomainData(abuf);let s=0;for(let i=0;i<abuf.length;i++)s+=abuf[i]*abuf[i];
+  return clamp((20*Math.log10(Math.sqrt(s/abuf.length)+1e-9)+52)/42,0,1);
+}
+async function runGroup(gs,gi){
+  const g=gs[gi];let champ=g[0];const lost=[];
+  for(let k=1;k<g.length;k++){const w=await battle(champ,g[k],g,k);lost.push(w===champ?g[k]:champ);champ=w}
+  const order=[champ,...lost.reverse()];order.forEach((p,k)=>p.hw=order.length-k);
+  app.innerHTML=`<section class="card"><h2>凹嗚對決結果</h2>
+  <div class="howlers">${order.map((p,k)=>`<div>${k===0?bub('lead'):''}${pup(BR(p),k===0?'dance':'idle')}<b>${k+1}. ${esc(p.name)}</b><br>${p.score} 分</div>`).join('')}</div>
+  <p><b>${esc(champ.name)}</b> 的凹嗚最大聲，平手中排第一！</p><p class="small">（名次看凹嗚對決，原本的分數照樣保留）</p>
+  <button class="big pink" id="nx">${gi<gs.length-1?'下一組平手 →':'前往頒獎典禮 👑'}</button></section>`;
+  $('#nx').onclick=()=>gi<gs.length-1?runGroup(gs,gi+1):ceremony();
+}
+function battle(A,B,g,k){return new Promise(async done=>{
+  stopAll();setHud('凹嗚對決');
+  const P=[{p:A,hp:100},{p:B,hp:100}],same=g[0].score===g[g.length-1].score;
+  app.innerHTML=`<section class="card"><h2>⚠️ ${same?'同分了！':'分數太接近，算平手！'}</h2>
+  <p>${g.map(p=>`<b>${esc(p.name)}</b>（${p.score} 分）`).join('、')}</p>
+  ${same?'':`<p class="small">${G.clips.length} 題比下來只差 ${tieGap()} 分以內，評審狗分不出誰比較狗</p>`}
+  ${g.length>2?`<p class="small">${g.length} 隻狗平手：贏的留在擂台，跟下一隻繼續打（第 ${k} 場）</p>`:''}
+  <div class="arena" id="ar"><div class="sun"></div><div class="crowd"></div>
+   <div class="hud">${P.map((x,i)=>`${i?'<div class="clock" id="clk">99</div>':''}<div class="${i?'R':'L'}"><div class="pname">${esc(x.p.name)}</div><div class="hp"><i class="lag" id="lg${i}"></i><i class="now" id="hp${i}"></i></div><div class="hpn" id="hn${i}">100</div></div>`).join('')}</div>
+   ${P.map((x,i)=>`<div class="fighter ${i?'R':'L'}" id="f${i}"><div class="tag">▼ P${i+1}</div><div class="size" id="s${i}"></div></div>`).join('')}
+   <div class="banner" id="bn"></div></div>
+  <div class="bmsg" id="msg">輪流對麥克風凹嗚 3 秒：越大聲狗越大隻，傷害越高，血條先掉光的輸！</div>
+  <div class="meter"><i id="mt"></i></div>
+  <button class="big pink" id="go">⚔️ 開打！</button></section>`;
+  const draw=(cls=['idle','idle'])=>P.forEach((x,i)=>{$('#s'+i).innerHTML=i===0?`<div class="flip">${pup(BR(x.p),cls[0])}</div>`:pup(BR(x.p),cls[1])});
+  const setCls=(i,c)=>{const sv=$('#s'+i+' svg');if(sv)sv.setAttribute('class','pup '+c)};
+  const banner=(t,cls='',ms=1100)=>{$('#bn').innerHTML=`<span class="${cls}">${t}</span>`;return sleep(ms).then(()=>{if($('#bn'))$('#bn').innerHTML=''})};
+  const click=label=>new Promise(r=>{const b=$('#go');b.disabled=false;b.textContent=label;b.onclick=()=>{b.disabled=true;r()}});
+  draw();
+  await click('⚔️ 開打！');
+  await banner('ROUND 1','',1000);await banner('FIGHT!','',800);
+  async function attack(i,dmg,label,loud){
+    const j=1-i,me=$('#f'+i),foe=$('#f'+j),ar=$('#ar'),a=ar.getBoundingClientRect(),r1=me.getBoundingClientRect(),r2=foe.getBoundingClientRect();
+    me.classList.add('lunge-'+(i?'R':'L'));setTimeout(()=>me.classList.remove('lunge-'+(i?'R':'L')),520);
+    const w=Math.round(50+loud*1.6),wv=document.createElement('div');wv.className='hwave';wv.textContent=dmg>=30?'嗷嗚嗚嗚！':'嗷嗚～';
+    wv.style.cssText=`width:${w}px;height:${w}px;left:0;top:0`;ar.appendChild(wv);
+    const x1=r1.left-a.left+r1.width*(i?.15:.85)-w/2,x2=r2.left-a.left+r2.width*.5-w/2,y=r1.top-a.top+r1.height*.45-w/2;
+    await wv.animate([{transform:`translate(${x1}px,${y}px) scale(.3)`},{transform:`translate(${x2}px,${y}px) scale(1)`}],{duration:450,easing:'ease-in'}).finished;
+    wv.remove();foe.classList.remove('hit');void foe.offsetWidth;foe.classList.add('hit');
+    if(dmg>=25){ar.classList.remove('shake');void ar.offsetWidth;ar.classList.add('shake')}
+    const d=document.createElement('div');d.className='dmg';d.innerHTML=`-${dmg}${label?`<small>${esc(label)}</small>`:''}`;
+    d.style.left=(r2.left-a.left+r2.width/2)+'px';d.style.top=(r2.top-a.top+20)+'px';ar.appendChild(d);setTimeout(()=>d.remove(),1150);
+    P[j].hp-=dmg;$('#hp'+j).style.width=Math.max(0,P[j].hp)+'%';$('#hn'+j).textContent=Math.max(0,Math.round(P[j].hp));
+    setTimeout(()=>{const l=$('#lg'+j);if(l)l.style.width=Math.max(0,P[j].hp)+'%'},50);
+    $('#msg').innerHTML=`<b>${esc(P[i].p.name)}</b> 的凹嗚造成 <b>${dmg}</b> 點傷害！${label?'（'+esc(label)+'）':''}`;
+    await sleep(1300);
+  }
+  async function turn(i){
+    const me=$('#f'+i),sz=$('#s'+i),ar=$('#ar');me.classList.add('on');
+    $('#msg').innerHTML=`<b>${esc(P[i].p.name)}</b> 準備凹嗚！靠近麥克風～`;
+    await click(`🐺 ${P[i].p.name} 凹嗚！`);
+    for(const n of [3,2,1]){$('#clk').textContent=n;await banner(String(n),'',650)}
+    banner('凹～嗚～！','zh',700);setCls(i,'talk');
+    const T=3000,t0=performance.now(),rec=[];let s=1,lastRing=0;
+    await new Promise(res=>{const loop=now=>{const t=now-t0,l=readLevel();rec.push(l);
+        const target=1+l*1.25;s+=(target-s)*(target>s?.35:.08);sz.style.setProperty('--s',s.toFixed(3));
+        $('#mt').style.width=l*100+'%';$('#clk').textContent=Math.max(0,(T-t)/1000).toFixed(1);
+        if(l>.45&&now-lastRing>160){lastRing=now;const r=me.getBoundingClientRect(),a=ar.getBoundingClientRect(),d=document.createElement('div');
+          d.className='ring';const w=r.width*(.5+l);d.style.cssText=`width:${w}px;height:${w*.7}px;left:${r.left-a.left+r.width*(i?.25:.75)}px;top:${r.top-a.top+r.height*.35}px`;ar.appendChild(d);setTimeout(()=>d.remove(),650)}
+        if(t<T)requestAnimationFrame(loop);else res()};requestAnimationFrame(loop)});
+    $('#mt').style.width='0';setCls(i,'idle');
+    const top=rec.slice().sort((a,b)=>b-a).slice(0,Math.max(1,Math.floor(rec.length*.4)));
+    const loud=Math.round(top.reduce((a,b)=>a+b,0)/top.length*100),held=rec.filter(v=>v>.35).length/rec.length;
+    let dmg=Math.round(4+loud*.32+held*12),label='';
+    if(loud<15){dmg=1;label='蚊子叫…'}else if(loud>=85){dmg=Math.round(dmg*1.3);label='超級凹嗚！'}else if(loud>=65)label='好響！';else if(loud<35)label='太小聲了吧';
+    await attack(i,dmg,label,loud);
+    sz.style.setProperty('--s','1');me.classList.remove('on');
+  }
+  let i=0,round=1;
+  while(P[0].hp>0&&P[1].hp>0){await turn(i);i=1-i;if(i===0&&P[0].hp>0&&P[1].hp>0){round++;await banner('ROUND '+round,'',900)}}
+  const w=P[0].hp>0?0:1,l=1-w;
+  $('#f'+l).classList.add('down');await banner('K.O.','ko',1600);
+  draw(w===0?['dance2','idle']:['idle','dance2']);$('#f'+l).classList.add('down');
+  $('#msg').innerHTML=`🏆 <b>${esc(P[w].p.name)}</b> 凹嗚勝利！剩 ${Math.round(P[w].hp)} 滴血`;
+  banner(`${esc(P[w].p.name)} WIN!`,'zh',2600);
+  await click('下一步 →');done(P[w].p);
+})}
+/* ---------- 頒獎典禮 ---------- */
+function ceremony(){
+  setHud('狗王誕生');
+  const ps=G.players.slice().sort((a,b)=>(a.gi??0)-(b.gi??0)||(b.hw??-1)-(a.hw??-1)||b.score-a.score),k=ps[0],rest=ps.slice(1);
+  const POS=[{l:'2%',b:'26%'},{l:'72%',b:'26%',f:1},{l:'14%',b:'46%'},{l:'60%',b:'46%',f:1}];
+  app.innerHTML=`<section class="card"><h2>🎉 本屆狗王頒獎典禮 🎉</h2>
+  <div class="stage">${rest.map((p,j)=>{const q=POS[j];return `<div class="actor" style="left:${q.l};bottom:${q.b};width:min(130px,26%)">${bub('pee')}<div class="${q.f?'flip':''}">${pup(BR(p),'pee')}</div></div>`}).join('')}
+    <div class="actor king">${bub('king')}${crownSVG()}${pup(BR(k),'dance2')}</div><div class="podium">狗王</div></div>
+  <div class="wordart kname">${esc(k.name)}</div><p>${esc(BR(k).n)}・總共 <b>${k.score}</b> 分（滿分 ${G.clips.length*100}），已經不是人了，是狗。</p>
+  <div class="lyr" id="lyr">🎤 頒獎歌準備中…</div>
+  <button class="big" id="sing">🎤 狗狗再唱一次頒獎歌</button>
+  ${gagList(ps.map((p,j)=>({t:`${j+1}. ${p.name}（${BREEDS[p.breed].n}）　${TITLES[j]}`,p:undefined,s:p.score})))}
+  <button class="big" id="ag">再玩一次（換一批狗）</button><button class="big pink" id="rs">換人玩</button></section>`;
+  app.querySelectorAll('.gags li').forEach((li,j)=>li.insertAdjacentHTML('beforeend',`<span class="p">${ps[j].score} 分</span>`));
+  sing(k.name,$('#lyr'));
+  for(let j=0;j<40;j++){const s=document.createElement('span');s.className='fall';s.textContent=['🦴','🐶','👑','🐾'][j%4];
+    s.style.left=rand(0,96)+'vw';s.style.animationDuration=rand(2.5,5.5)+'s';s.style.animationDelay=rand(0,2.5)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),8500)}
+  $('#sing').onclick=()=>sing(k.name,$('#lyr'));
+  $('#ag').onclick=()=>loadClips();
+  $('#rs').onclick=setup;
+}
+const crownSVG=()=>`<svg class="crown" viewBox="0 0 100 50" aria-hidden="true"><path d="M5 46 L10 8 L30 30 L50 3 L70 30 L90 8 L95 46Z" fill="#ffd700" stroke="#000" stroke-width="4"/><circle cx="50" cy="34" r="5" fill="#f0f" stroke="#000" stroke-width="2"/></svg>`;
+setup();
+}
+</script>
+</body>
+</html>
